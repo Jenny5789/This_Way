@@ -1,0 +1,16 @@
+# Python (backend)
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.db
+.env
+
+# Node (frontend)
+node_modules/
+frontend/build/
+frontend/.env
+
+# OS / 에디터
+.DS_Store
+.vscode/
