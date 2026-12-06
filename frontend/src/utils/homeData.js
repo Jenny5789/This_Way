@@ -22,9 +22,13 @@ export const CATEGORY_IMAGES = {
 export const DIFFICULTY_LABEL = { easy: "쉬움", medium: "보통", hard: "어려움" };
 const DIFFICULTY_LEVEL = { easy: 1, medium: 2, hard: 3 };
 
+// 백엔드에 category 가 생기기 전까지 코스 이름으로 분류를 추정한다.
 function guessCategory(name = "") {
-  if (/한강|강변|천|호수|하천/.test(name)) return "river";
-  if (/산|숲|둘레|오름|자락/.test(name)) return "forest";
+  const n = name.replace(/용산/g, ""); // "용산"의 '산'과 "산책로"의 '산'이 숲길로 잘못 분류되지 않게 한다.
+  if (/한강|강변|천|호수|하천/.test(n)) return "river";
+  if (/숲|자락|도성|산(?!책)/.test(n)) return "forest";
+  if (/공원/.test(n)) return "city";
+  if (/둘레/.test(n)) return "forest";
   return "city";
 }
 
