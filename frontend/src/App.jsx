@@ -3,8 +3,6 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import Header from "./components/Header";
 import Home from "./pages/Home";
 import Footprint from "./pages/Footprint";
-import WeatherSafety from "./pages/WeatherSafety";
-import Community from "./pages/Community";
 import MyPage from "./pages/MyPage";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -14,7 +12,9 @@ import { fetchMe } from "./services/authApi";
 function App() {
   const [fontSize, setFontSize] = useState("medium");
   const [footprints, setFootprints] = useState(mockFootprints);
-  const [favoriteIds, setFavoriteIds] = useState([]);
+  // 찜한 코스는 id가 아니라 코스 정보 전체를 저장한다. (마이페이지가 DB 코스를 그대로 보여주기 위해)
+  const [favorites, setFavorites] = useState([]);
+  const favoriteIds = favorites.map((c) => c.id);
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
@@ -71,20 +71,22 @@ function App() {
     );
   };
 
-  const toggleFavorite = (courseId) => {
-    setFavoriteIds((prev) =>
-      prev.includes(courseId) ? prev.filter((id) => id !== courseId) : [...prev, courseId]
+  const toggleFavorite = (course) => {
+    setFavorites((prev) =>
+      prev.some((c) => c.id === course.id)
+        ? prev.filter((c) => c.id !== course.id)
+        : [...prev, { ...course, recommended: false }]
     );
   };
 
   if (!authChecked) {
-    return <div className="min-h-screen bg-[#f7f2e7]" />;
+    return <div className="min-h-screen bg-cream" />;
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f2e7]">
+    <div className="min-h-screen bg-cream">
       <Header user={user} onLogout={handleLogout} />
-      <main className="mx-auto max-w-6xl px-6 py-8">
+      <main className="mx-auto max-w-[1240px] px-6 py-8">
         <Routes>
           <Route
             path="/"
@@ -102,14 +104,13 @@ function App() {
             path="/footprint"
             element={<Footprint footprints={footprints} onRate={updateFootprintRating} />}
           />
-          <Route path="/weather" element={<WeatherSafety />} />
-          <Route path="/community" element={<Community footprints={footprints} />} />
           <Route
             path="/mypage"
             element={
               user ? (
                 <MyPage
                   token={token}
+                  favorites={favorites}
                   favoriteIds={favoriteIds}
                   onToggleFavorite={toggleFavorite}
                   footprints={footprints}

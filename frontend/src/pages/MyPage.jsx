@@ -1,4 +1,3 @@
-import { mockCourses } from "../data/mockCourses";
 import CourseList from "../components/CourseList";
 
 const fontSizeOptions = [
@@ -7,9 +6,7 @@ const fontSizeOptions = [
   { key: "large", label: "크게" },
 ];
 
-export default function MyPage({ favoriteIds, onToggleFavorite, footprints, onStamp, onRate, fontSize, setFontSize }) {
-  const favoriteCourses = mockCourses.filter((course) => favoriteIds.includes(course.id));
-
+export default function MyPage({ favorites, favoriteIds, onToggleFavorite, footprints, onStamp, onRate, fontSize, setFontSize }) {
   return (
     <div>
       <h2 className="mb-6 text-xl font-semibold text-[#3f4636]">마이페이지</h2>
@@ -18,7 +15,7 @@ export default function MyPage({ favoriteIds, onToggleFavorite, footprints, onSt
         <section>
           <h3 className="mb-3 text-sm font-semibold text-[#7a7362]">즐겨찾기한 코스</h3>
           <CourseList
-            courses={favoriteCourses}
+            courses={favorites}
             footprints={footprints}
             onStamp={onStamp}
             onRate={onRate}

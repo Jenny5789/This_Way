@@ -33,13 +33,13 @@ export default function CourseList({ courses, footprints, onStamp, onRate, favor
 
   return (
     <div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {courses.map((course) => (
           <CourseCard
             key={course.id}
             course={course}
             onStampClick={() => handleStampClick(course)}
-            onFavoriteClick={() => onToggleFavorite(course.id)}
+            onFavoriteClick={() => onToggleFavorite(course)}
             isFavorite={favoriteIds.includes(course.id)}
           />
         ))}
